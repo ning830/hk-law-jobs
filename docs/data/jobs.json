@@ -7,7 +7,7 @@
       "中国法顾问",
       "Junior Associate"
     ],
-    "updated_at_hkt": "2026-12-07 13:47 HKT",
+    "updated_at_hkt": "2026-12-07 13:48 HKT",
     "updated_date": "2026-12-07",
     "schedule_hkt": "每日 08:30 HKT (00:30 UTC)",
     "sources": {
@@ -22,10 +22,10 @@
       "linkedin": {
         "name": "LinkedIn HK",
         "status": "ok",
-        "fetched": 4,
-        "queries_ok": 3,
+        "fetched": 10,
+        "queries_ok": 5,
         "queries_total": 5,
-        "note": "已完成 3/5 组香港法律关键词抓取"
+        "note": "已完成 5/5 组香港法律关键词抓取"
       },
       "jobsdb": {
         "name": "JobsDB HK",
@@ -37,12 +37,12 @@
       }
     },
     "stats": {
-      "total_entries": 20,
-      "live_jobs": 4,
+      "total_entries": 22,
+      "live_jobs": 6,
       "official_channels": 16,
       "s_tier_count": 13,
       "red_circle_count": 8,
-      "international_count": 11,
+      "international_count": 12,
       "core_firms_count": 16
     }
   },
@@ -198,6 +198,80 @@
         "0–2年 / 法务转型友好窗口"
       ],
       "risk_flags": [],
+      "requires_pcll_or_hk_bar": false,
+      "pitch_tip": "外所投递务必提交精炼全英文 CV，突出中英双语文件校对准确率、企业法务商业视角与 ACCA 财务素养，主动表达长期深耕律所意愿。"
+    },
+    {
+      "id": "li-5173c67439fc",
+      "firm_id": null,
+      "firm": "Patrick Chu, Conti Wong Lawyers LLP",
+      "firm_category": "other",
+      "title": "Trainee Solicitor (2026) (Commercial Litigation)",
+      "location": "Hong Kong, Hong Kong SAR",
+      "experience_text": "未标明（建议核对原 JD）",
+      "practice_area": "争议解决 / 仲裁",
+      "posted_date": "2026-12-02",
+      "posted_label": "2026-12-02",
+      "url": "https://hk.linkedin.com/jobs/view/trainee-solicitor-2026-commercial-litigation-at-patrick-chu-conti-wong-lawyers-llp-4495679648",
+      "source": "linkedin",
+      "source_label": "LinkedIn HK",
+      "is_live": true,
+      "description": "LinkedIn Hong Kong 实时抓取岗位：Patrick Chu, Conti Wong Lawyers LLP — Trainee Solicitor (2026) (Commercial Litigation)（Hong Kong, Hong Kong SAR）。点击原岗位直达查看完整职责与申请要求。",
+      "requirements_summary": "LinkedIn HK 实时抓取 · Hong Kong, Hong Kong SAR",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "is_new": true,
+      "role_track": "Junior Associate",
+      "match_score": 49,
+      "match_tier": "C",
+      "score_breakdown": {
+        "role_fit": 23,
+        "prc_fit": 6,
+        "acca_fit": 5,
+        "experience_fit": 9,
+        "firm_fit": 6
+      },
+      "match_reasons": [
+        "Junior Associate 初级律师通道"
+      ],
+      "risk_flags": [],
+      "requires_pcll_or_hk_bar": false,
+      "pitch_tip": "突出企业法务期间处理高并发业务、风险识别与跨部门沟通能力，并说明 ACCA 13门对理解客户财务及交易结构的直接帮助。"
+    },
+    {
+      "id": "li-be3ffbabb46a",
+      "firm_id": null,
+      "firm": "White & Case LLP",
+      "firm_category": "international",
+      "title": "Associate, Disputes",
+      "location": "Central & Western District, Hong Kong SAR",
+      "experience_text": "未标明（建议核对原 JD）",
+      "practice_area": "争议解决 / 仲裁",
+      "posted_date": "2026-11-23",
+      "posted_label": "2026-11-23",
+      "url": "https://hk.linkedin.com/jobs/view/associate-disputes-at-white-case-llp-4493651025",
+      "source": "linkedin",
+      "source_label": "LinkedIn HK",
+      "is_live": true,
+      "description": "LinkedIn Hong Kong 实时抓取岗位：White & Case LLP — Associate, Disputes（Central & Western District, Hong Kong SAR）。点击原岗位直达查看完整职责与申请要求。",
+      "requirements_summary": "LinkedIn HK 实时抓取 · Central & Western District, Hong Kong SAR",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "is_new": true,
+      "role_track": "Junior Associate",
+      "match_score": 48,
+      "match_tier": "C",
+      "score_breakdown": {
+        "role_fit": 19,
+        "prc_fit": 6,
+        "acca_fit": 5,
+        "experience_fit": 9,
+        "firm_fit": 9
+      },
+      "match_reasons": [],
+      "risk_flags": [
+        "外所 Junior Associate 通常看重普通法执业资格与英文起草深度"
+      ],
       "requires_pcll_or_hk_bar": false,
       "pitch_tip": "外所投递务必提交精炼全英文 CV，突出中英双语文件校对准确率、企业法务商业视角与 ACCA 财务素养，主动表达长期深耕律所意愿。"
     },
