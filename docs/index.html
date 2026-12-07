@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK Legal Radar — 香港律所每日招聘雷达（红圈内所 &amp; 英美外所）</title>
+  <meta
+    name="description"
+    content="香港律所每日招聘聚合平台，覆盖红圈内所香港分所与英美外所，面向 PRC Bar + ACCA 13门法务转型候选人，聚焦 Paralegal、中国法顾问与 Junior Associate 岗位，内置匹配评分、个人投递追踪看板、手动录入及 16 家核心律所直达库。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <h1 class="brand-title">HK Legal Radar</h1>
+          <span class="brand-edition">香港律所每日招聘雷达</span>
+        </div>
+        <p class="brand-subtitle">
+          覆盖红圈内所香港分所与英美外所 · 聚焦 Paralegal / 中国法顾问 / Junior Associate
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <div class="profile-chip" title="当前评分引擎校准画像">
+          <span>校准画像</span>
+          <strong>PRC Bar + ACCA 13门 · 法务转律所 · 0–2年/无所经验</strong>
+        </div>
+        <button id="open-manual-modal-btn" type="button" class="btn btn-primary">
+          + 手动录入岗位
+        </button>
+      </div>
+    </div>
+
+    <div class="header-nav-wrap">
+      <nav class="main-nav" aria-label="主功能导航">
+        <button id="tab-btn-radar" type="button" class="nav-tab active" data-tab="radar">
+          每日岗位雷达 <span id="nav-count-radar" class="nav-count">0</span>
+        </button>
+        <button id="tab-btn-tracker" type="button" class="nav-tab" data-tab="tracker">
+          个人投递追踪看板 <span id="nav-count-tracker" class="nav-count">0</span>
+        </button>
+        <button id="tab-btn-firms" type="button" class="nav-tab" data-tab="firms">
+          16 家核心律所直达库 <span id="nav-count-firms" class="nav-count">16</span>
+        </button>
+        <button id="tab-btn-guide" type="button" class="nav-tab" data-tab="guide">
+          评分规则与每日抓取状态
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ====================================================================
+         TAB 1: 每日岗位雷达 (Job Radar)
+         ==================================================================== -->
+    <section id="panel-radar" class="tab-panel active" aria-label="每日岗位雷达">
+      <div class="summary-strip">
+        <div class="metric-card">
+          <div class="metric-label">雷达聚合机会</div>
+          <div id="stat-total-jobs" class="metric-value">--</div>
+          <div id="stat-live-breakdown" class="metric-sub">加载数据源中...</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">S 级高匹配（≥86分）</div>
+          <div id="stat-s-tier" class="metric-value">--</div>
+          <div class="metric-sub">PRC Bar + ACCA 13门强契合</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">红圈内所 / 英美外所</div>
+          <div id="stat-firm-split" class="metric-value">--</div>
+          <div class="metric-sub">覆盖 16 家核心目标律所</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">最近自动更新</div>
+          <div id="stat-updated-at" class="metric-value" style="font-size: 1.08rem;">--</div>
+          <div class="metric-sub">GitHub Actions 每日 08:30 HKT 自动抓取</div>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="filter-search"
+              type="search"
+              placeholder="搜索律所、岗位名、IPO / 资本市场 / 并购 / 合规 / 财务关键词..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div id="filter-category-group" class="segmented-group" role="group" aria-label="律所类型筛选">
+            <button type="button" class="seg-btn active" data-category="all">全部律所</button>
+            <button type="button" class="seg-btn" data-category="red_circle">红圈内所</button>
+            <button type="button" class="seg-btn" data-category="international">英美外所</button>
+            <button type="button" class="seg-btn" data-category="other">其他律所</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <select id="filter-track" class="filter-select" aria-label="目标岗位方向">
+            <option value="all">全部岗位方向</option>
+            <option value="Paralegal">Paralegal / 法律助理</option>
+            <option value="中国法顾问">中国法顾问 / PRC Legal</option>
+            <option value="Junior Associate">Junior Associate</option>
+          </select>
+
+          <select id="filter-tier" class="filter-select" aria-label="匹配度等级">
+            <option value="all">全部匹配度</option>
+            <option value="S">仅看 S 级（≥86分）</option>
+            <option value="A_PLUS">A 级及以上（≥72分）</option>
+            <option value="ACCA_HIGH">ACCA 财务强加分（≥16/20）</option>
+          </select>
+
+          <select id="filter-source" class="filter-select" aria-label="数据来源">
+            <option value="all">全部来源</option>
+            <option value="live">仅看实时抓取（Workday / LinkedIn / JobsDB）</option>
+            <option value="official_channel">律所官网直达通道</option>
+            <option value="manual">手动录入岗位</option>
+          </select>
+
+          <select id="filter-sort" class="filter-select" aria-label="排序方式">
+            <option value="score_desc">按 PRC Bar + ACCA 匹配度优先</option>
+            <option value="date_desc">按最新发布日期优先</option>
+            <option value="red_first">红圈内所优先</option>
+            <option value="intl_first">英美外所优先</option>
+          </select>
+
+          <label class="toggle-check">
+            <input id="filter-hide-pcll" type="checkbox" />
+            <span>隐藏标注需 PCLL/港籍资格</span>
+          </label>
+
+          <button id="reset-filters-btn" type="button" class="btn btn-ghost btn-sm">
+            重置筛选
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-status-bar">
+        <div id="radar-result-summary">正在加载香港律所岗位数据...</div>
+        <div id="active-firm-filter-slot"></div>
+      </div>
+
+      <div id="job-list-container" class="job-list"></div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: 个人投递追踪看板 (Personal Application Tracker)
+         ==================================================================== -->
+    <section id="panel-tracker" class="tab-panel" aria-label="个人投递追踪看板">
+      <div class="summary-strip">
+        <div class="metric-card">
+          <div class="metric-label">追踪岗位总数</div>
+          <div id="tracker-stat-total" class="metric-value">0</div>
+          <div class="metric-sub">数据保存在本地浏览器，支持随时导出备份</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">待投递清单</div>
+          <div id="tracker-stat-wishlist" class="metric-value">0</div>
+          <div class="metric-sub">建议优先处理 S 级高匹配岗位</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">已投递 / 笔试面试</div>
+          <div id="tracker-stat-active" class="metric-value">0</div>
+          <div class="metric-sub">持续记录跟进日期与面试复盘</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">已获 Offer</div>
+          <div id="tracker-stat-offer" class="metric-value">0</div>
+          <div class="metric-sub">祝顺利拿下心仪香港律所 Offer</div>
+        </div>
+      </div>
+
+      <div class="tracker-toolbar">
+        <div class="tracker-toolbar-group">
+          <div class="segmented-group" role="group" aria-label="追踪视图切换">
+            <button id="tracker-view-kanban" type="button" class="seg-btn active">看板视图</button>
+            <button id="tracker-view-table" type="button" class="seg-btn">清单表格</button>
+          </div>
+          <button id="tracker-add-manual-btn" type="button" class="btn btn-primary btn-sm">
+            + 手动录入并加入追踪
+          </button>
+        </div>
+
+        <div class="tracker-toolbar-group">
+          <button id="export-json-btn" type="button" class="btn btn-secondary btn-sm">
+            导出 JSON 备份
+          </button>
+          <button id="import-json-btn" type="button" class="btn btn-secondary btn-sm">
+            导入恢复
+          </button>
+          <input id="import-json-input" type="file" accept="application/json,.json" class="sr-only" />
+          <button id="export-csv-btn" type="button" class="btn btn-secondary btn-sm">
+            导出 CSV (Excel)
+          </button>
+        </div>
+      </div>
+
+      <div id="tracker-container"></div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: 16 家核心律所直达库 (16 Core Law Firms Directory)
+         ==================================================================== -->
+    <section id="panel-firms" class="tab-panel" aria-label="16家核心律所直达库">
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="firms-search"
+              type="search"
+              placeholder="搜索律所中英文名、优势业务（IPO / 并购 / PE / 合规 / ALT）..."
+              autocomplete="off"
+            />
+          </div>
+          <div id="firms-category-group" class="segmented-group" role="group" aria-label="律所阵营筛选">
+            <button type="button" class="seg-btn active" data-firm-cat="all">全部 16 家</button>
+            <button type="button" class="seg-btn" data-firm-cat="red_circle">红圈内所香港分所 (8)</button>
+            <button type="button" class="seg-btn" data-firm-cat="international">英美外所香港分所 (8)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="firms-grid-container" class="firms-grid"></div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 4: 评分规则与每日抓取状态 (Scoring Rubric & Automation Telemetry)
+         ==================================================================== -->
+    <section id="panel-guide" class="tab-panel" aria-label="评分规则与每日抓取状态">
+      <div class="guide-grid">
+        <article class="editorial-card">
+          <h2>PRC Bar + ACCA 13门 匹配度评分模型（满分 100）</h2>
+          <p>
+            专为「持有中国法律职业资格（PRC Bar）+ 通过 ACCA 13门全科、计划由企业法务转入香港律所、具备 0–2 年或无律所经验」的复合型候选人定制。所有自动抓取岗位与手动录入岗位均采用同一套透明算法评分：
+          </p>
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th>评分维度</th>
+                <th>满分</th>
+                <th>核心加分与预警逻辑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 角色切入契合度</strong></td>
+                <td style="font-family: var(--font-mono);">30</td>
+                <td>中国法顾问（30）、Paralegal / Legal Analyst（27–29）、Junior Associate / NQ（23），自动过滤 Partner 及 4+ PQE 资深岗。</td>
+              </tr>
+              <tr>
+                <td><strong>2. PRC Bar 与中国业务</strong></td>
+                <td style="font-family: var(--font-mono);">25</td>
+                <td>岗位明确提及 PRC Bar / 中国法 / China Practice / 中英双语 / 普通话，或属于红圈所香港分所大幅加分。</td>
+              </tr>
+              <tr>
+                <td><strong>3. ACCA 13门财务协同</strong></td>
+                <td style="font-family: var(--font-mono);">20</td>
+                <td>涉及港股 IPO、招股书核查（Verification）、资本市场、发债、财务审计、财税给满 20 分；并购 PE、基金、金融监管、重组给 15 分。</td>
+              </tr>
+              <tr>
+                <td><strong>4. 法务转型 &amp; 0–2年友好度</strong></td>
+                <td style="font-family: var(--font-mono);">15</td>
+                <td>标注 0–2年、Junior、接受法务转型或 ALT 通道得 13–15 分；若检测出强制要求 PCLL / 香港执业资格则扣分并亮起风险提醒。</td>
+              </tr>
+              <tr>
+                <td><strong>5. 目标律所层级</strong></td>
+                <td style="font-family: var(--font-mono);">10</td>
+                <td>红圈内所香港分所（10 分）、英美魔术圈/华尔街顶级外所（9 分）、其他香港律所（6 分）。</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 14px;">
+            <strong>评级标准：</strong>
+            <span class="badge badge-live">S 级 ≥ 86 分（核心主攻）</span>
+            <span class="badge badge-intl">A 级 72–85 分（重点投递）</span>
+            <span class="badge badge-track">B 级 56–71 分（视 JD 备选）</span>
+            <span class="badge badge-other">C 级 &lt; 56 分</span>
+          </p>
+        </article>
+
+        <article class="editorial-card">
+          <h2>每日 08:30 HKT 自动抓取与部署状态</h2>
+          <p>
+            仓库通过 GitHub Actions（<code>.github/workflows/daily-update.yml</code>）在每天北京时间/香港时间 <strong>08:30 HKT（00:30 UTC）</strong> 自动运行零第三方依赖脚本 <code>scripts/fetch_jobs.py</code>，抓取三大来源并重新部署 GitHub Pages。你也可以随时在 GitHub 仓库的 <strong>Actions → Daily HK Law Jobs Radar → Run workflow</strong> 手动触发即时抓取。
+          </p>
+
+          <div id="telemetry-sources-list" class="source-status-list"></div>
+
+          <div class="pitch-callout" style="margin-top: 14px;">
+            <strong>关于反爬保护与「律所官网直达通道」说明</strong>
+            LinkedIn 与 JobsDB 偶尔会对云端数据中心 IP 限流。脚本会自动保留最近 14 天内成功抓取的有效岗位，并固定保留 16 家核心律所的官方直达入口，确保每天打开页面都有可靠可投递的入口。遇到公众号/猎头私发 JD 时，点右上角「+ 手动录入岗位」即可秒算匹配度并归入个人看板。
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>HK Legal Radar · 香港红圈内所与英美外所每日招聘雷达（零第三方依赖 · 静态部署于 GitHub Pages）</div>
+    <div id="footer-sync-meta">每日 08:30 HKT 自动同步</div>
+  </footer>
+
+  <!-- ====================================================================
+       MODAL 1: 手动录入岗位 + 实时 PRC Bar + ACCA 匹配度测算
+       ==================================================================== -->
+  <div id="manual-job-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="manual-modal-title" class="modal-title">手动录入岗位（实时计算 PRC Bar + ACCA 匹配度）</h2>
+        <button type="button" class="modal-close" data-close-modal="manual-job-modal" aria-label="关闭">&times;</button>
+      </div>
+
+      <form id="manual-job-form">
+        <div class="modal-body">
+          <input type="hidden" id="manual-job-id" />
+
+          <div class="live-preview-box">
+            <div class="live-preview-score">
+              <div id="preview-score-box" class="score-box tier-B" style="min-width: 68px;">
+                <span id="preview-score-num" class="score-number">--</span>
+                <span id="preview-score-tier" class="score-tier-label">待测算</span>
+              </div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">实时匹配度预览</div>
+                <div id="preview-reasons-text" style="font-size: 0.79rem; color: var(--ink-secondary); margin-top: 2px;">
+                  输入岗位名称或粘贴 JD 原文，即刻得出 5 维评分与风险提示
+                </div>
+              </div>
+            </div>
+            <div id="preview-risk-badge"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="manual-firm">律所名称 *</label>
+              <input
+                id="manual-firm"
+                type="text"
+                list="core-firms-datalist"
+                placeholder="例如：金杜律师事务所 / Clifford Chance"
+                required
+              />
+              <datalist id="core-firms-datalist"></datalist>
+            </div>
+
+            <div class="form-field">
+              <label for="manual-firm-category">律所阵营</label>
+              <select id="manual-firm-category">
+                <option value="red_circle">红圈内所</option>
+                <option value="international">英美外所</option>
+                <option value="other">其他香港律所 / 精品所</option>
+              </select>
+            </div>
+
+            <div class="form-field full">
+              <label for="manual-title">岗位名称 *</label>
+              <input
+                id="manual-title"
+                type="text"
+                placeholder="例如：Capital Markets Paralegal / 中国法顾问（港股 IPO）"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="manual-track">目标方向</label>
+              <select id="manual-track">
+                <option value="Paralegal">Paralegal / 法律助理</option>
+                <option value="中国法顾问">中国法顾问 / PRC Legal</option>
+                <option value="Junior Associate">Junior Associate</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="manual-exp">经验要求</label>
+              <input id="manual-exp" type="text" placeholder="例如：0–2 years / 接受法务转型" />
+            </div>
+
+            <div class="form-field">
+              <label for="manual-practice">业务领域</label>
+              <input id="manual-practice" type="text" placeholder="例如：港股 IPO / 跨境并购 / 合规" />
+            </div>
+
+            <div class="form-field">
+              <label for="manual-source-note">信息渠道</label>
+              <input id="manual-source-note" type="text" placeholder="例如：微信公众号 / 猎头推荐 / 校友内推" value="手动录入" />
+            </div>
+
+            <div class="form-field full">
+              <label for="manual-url">岗位链接 / 投递邮箱 URL（可选）</label>
+              <input id="manual-url" type="url" placeholder="https://... 或留空" />
+            </div>
+
+            <div class="form-field full">
+              <label for="manual-desc">职位描述 JD 原文 / 核心要求（粘贴越全，匹配度越准）</label>
+              <textarea
+                id="manual-desc"
+                placeholder="直接粘贴公众号、猎头或官网 JD 内容（如 PRC Bar、ACCA、IPO verification、0-2 years、PCLL 等关键词）..."
+              ></textarea>
+            </div>
+          </div>
+
+          <label class="toggle-check">
+            <input id="manual-auto-track" type="checkbox" checked />
+            <span>保存后自动加入「个人投递追踪看板」（待投递）</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="manual-job-modal">取消</button>
+          <button type="submit" class="btn btn-primary">保存岗位到雷达</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 2: 个人投递进度笔记编辑
+       ==================================================================== -->
+  <div id="tracker-note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="note-modal-title" class="modal-title">编辑投递进度与面试笔记</h2>
+        <button type="button" class="modal-close" data-close-modal="tracker-note-modal" aria-label="关闭">&times;</button>
+      </div>
+
+      <form id="tracker-note-form">
+        <div class="modal-body">
+          <input type="hidden" id="note-job-id" />
+          <div id="note-job-summary" style="font-size: 0.86rem; font-weight: 600; color: var(--ink-primary);"></div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="note-status">当前阶段</label>
+              <select id="note-status">
+                <option value="wishlist">待投递</option>
+                <option value="applied">已投递</option>
+                <option value="interview">笔试 / 面试中</option>
+                <option value="offer">Offer / 录用</option>
+                <option value="archived">暂缓 / 归档</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="note-applied-date">投递日期</label>
+              <input id="note-applied-date" type="date" />
+            </div>
+
+            <div class="form-field">
+              <label for="note-followup-date">下次跟进提醒</label>
+              <input id="note-followup-date" type="date" />
+            </div>
+
+            <div class="form-field">
+              <label for="note-contact">HR / 猎头 / 内推联系人</label>
+              <input id="note-contact" type="text" placeholder="姓名 / 邮箱 / 微信备注" />
+            </div>
+
+            <div class="form-field full">
+              <label for="note-text">进度笔记 / 简历版本 / 面试复盘</label>
+              <textarea
+                id="note-text"
+                placeholder="例如：投递英文版 CV v2（突出 ACCA + 港股合规），已约下周二英文笔试..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="note-remove-tracker-btn" type="button" class="btn btn-danger-ghost" style="margin-right: auto;">
+            移出追踪看板
+          </button>
+          <button type="button" class="btn btn-secondary" data-close-modal="tracker-note-modal">取消</button>
+          <button type="submit" class="btn btn-primary">保存进度</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
