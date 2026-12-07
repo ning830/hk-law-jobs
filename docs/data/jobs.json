@@ -7,7 +7,7 @@
       "中国法顾问",
       "Junior Associate"
     ],
-    "updated_at_hkt": "2026-12-07 13:41 HKT",
+    "updated_at_hkt": "2026-12-07 13:47 HKT",
     "updated_date": "2026-12-07",
     "schedule_hkt": "每日 08:30 HKT (00:30 UTC)",
     "sources": {
@@ -23,9 +23,9 @@
         "name": "LinkedIn HK",
         "status": "ok",
         "fetched": 4,
-        "queries_ok": 1,
+        "queries_ok": 3,
         "queries_total": 5,
-        "note": "已完成 1/5 组香港法律关键词抓取"
+        "note": "已完成 3/5 组香港法律关键词抓取"
       },
       "jobsdb": {
         "name": "JobsDB HK",
