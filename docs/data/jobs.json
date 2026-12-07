@@ -7,27 +7,33 @@
       "中国法顾问",
       "Junior Associate"
     ],
-    "updated_at_hkt": "2026-12-07 13:31 HKT",
+    "updated_at_hkt": "2026-12-07 13:37 HKT",
     "updated_date": "2026-12-07",
     "schedule_hkt": "每日 08:30 HKT (00:30 UTC)",
     "sources": {
       "workday": {
         "name": "Workday ATS",
-        "status": "offline",
+        "status": "ok",
         "fetched": 0,
-        "note": "离线模式跳过抓取"
+        "tenants_ok": 2,
+        "tenants_checked": 13,
+        "note": "已检查 13 家律所 Workday 端口，2 家响应正常"
       },
       "linkedin": {
         "name": "LinkedIn HK",
-        "status": "offline",
+        "status": "rate_limited",
         "fetched": 0,
-        "note": "离线模式跳过抓取"
+        "queries_ok": 0,
+        "queries_total": 5,
+        "note": "遇到 LinkedIn 限流 (HTTP 429)，已保留历史有效岗位"
       },
       "jobsdb": {
         "name": "JobsDB HK",
-        "status": "offline",
+        "status": "degraded",
         "fetched": 0,
-        "note": "离线模式跳过抓取"
+        "queries_ok": 0,
+        "queries_total": 4,
+        "note": "本次 JobsDB API 未返回数据（可能触发 Cloudflare 保护），已保留历史有效岗位"
       }
     },
     "stats": {
