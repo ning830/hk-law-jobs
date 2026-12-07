@@ -7,7 +7,7 @@
       "中国法顾问",
       "Junior Associate"
     ],
-    "updated_at_hkt": "2026-12-07 13:38 HKT",
+    "updated_at_hkt": "2026-12-07 13:41 HKT",
     "updated_date": "2026-12-07",
     "schedule_hkt": "每日 08:30 HKT (00:30 UTC)",
     "sources": {
@@ -21,11 +21,11 @@
       },
       "linkedin": {
         "name": "LinkedIn HK",
-        "status": "rate_limited",
-        "fetched": 0,
-        "queries_ok": 0,
+        "status": "ok",
+        "fetched": 4,
+        "queries_ok": 1,
         "queries_total": 5,
-        "note": "遇到 LinkedIn 限流 (HTTP 429)，已保留历史有效岗位"
+        "note": "已完成 1/5 组香港法律关键词抓取"
       },
       "jobsdb": {
         "name": "JobsDB HK",
@@ -37,16 +37,170 @@
       }
     },
     "stats": {
-      "total_entries": 16,
-      "live_jobs": 0,
+      "total_entries": 20,
+      "live_jobs": 4,
       "official_channels": 16,
       "s_tier_count": 13,
       "red_circle_count": 8,
-      "international_count": 8,
+      "international_count": 11,
       "core_firms_count": 16
     }
   },
   "jobs": [
+    {
+      "id": "li-5cda9b58d875",
+      "firm_id": null,
+      "firm": "Ashurst Perkins Coie",
+      "firm_category": "international",
+      "title": "Paralegal/ Legal Manager - Corporate Transactions",
+      "location": "Hong Kong SAR",
+      "experience_text": "0–2 years / Junior 适配",
+      "practice_area": "跨境并购 M&A",
+      "posted_date": "2026-11-30",
+      "posted_label": "2026-11-30",
+      "url": "https://hk.linkedin.com/jobs/view/paralegal-legal-manager-corporate-transactions-at-ashurst-perkins-coie-4451200195",
+      "source": "linkedin",
+      "source_label": "LinkedIn HK",
+      "is_live": true,
+      "description": "LinkedIn Hong Kong 实时抓取岗位：Ashurst Perkins Coie — Paralegal/ Legal Manager - Corporate Transactions（Hong Kong SAR）。点击原岗位直达查看完整职责与申请要求。",
+      "requirements_summary": "LinkedIn HK 实时抓取 · Hong Kong SAR",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "is_new": true,
+      "role_track": "中国法顾问",
+      "match_score": 70,
+      "match_tier": "B",
+      "score_breakdown": {
+        "role_fit": 27,
+        "prc_fit": 6,
+        "acca_fit": 15,
+        "experience_fit": 13,
+        "firm_fit": 9
+      },
+      "match_reasons": [
+        "Paralegal/助理切入点，适合无所经验转轨",
+        "交易/金融合规业务线，ACCA 商业财务背景加分",
+        "0–2年 / 法务转型友好窗口"
+      ],
+      "risk_flags": [],
+      "requires_pcll_or_hk_bar": false,
+      "pitch_tip": "定位「中国法实务 + 商业财务双语桥梁」，用公司法务期间经手的跨境合规、合同谈判或外部律所协作案例证明即战力。"
+    },
+    {
+      "id": "li-22267734c986",
+      "firm_id": null,
+      "firm": "Taylor Root",
+      "firm_category": "other",
+      "title": "Finance Paralegal – International Law firm",
+      "location": "Hong Kong, Hong Kong SAR",
+      "experience_text": "0–2 years / Junior 适配",
+      "practice_area": "银行与金融",
+      "posted_date": "2026-12-01",
+      "posted_label": "2026-12-01",
+      "url": "https://hk.linkedin.com/jobs/view/finance-paralegal-%E2%80%93-international-law-firm-at-taylor-root-4496711042",
+      "source": "linkedin",
+      "source_label": "LinkedIn HK",
+      "is_live": true,
+      "description": "LinkedIn Hong Kong 实时抓取岗位：Taylor Root — Finance Paralegal – International Law firm（Hong Kong, Hong Kong SAR）。点击原岗位直达查看完整职责与申请要求。",
+      "requirements_summary": "LinkedIn HK 实时抓取 · Hong Kong, Hong Kong SAR",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "is_new": true,
+      "role_track": "Paralegal",
+      "match_score": 67,
+      "match_tier": "B",
+      "score_breakdown": {
+        "role_fit": 27,
+        "prc_fit": 6,
+        "acca_fit": 15,
+        "experience_fit": 13,
+        "firm_fit": 6
+      },
+      "match_reasons": [
+        "Paralegal/助理切入点，适合无所经验转轨",
+        "交易/金融合规业务线，ACCA 商业财务背景加分",
+        "0–2年 / 法务转型友好窗口"
+      ],
+      "risk_flags": [],
+      "requires_pcll_or_hk_bar": false,
+      "pitch_tip": "突出企业法务期间处理高并发业务、风险识别与跨部门沟通能力，并说明 ACCA 13门对理解客户财务及交易结构的直接帮助。"
+    },
+    {
+      "id": "li-a9d1b6f96781",
+      "firm_id": null,
+      "firm": "Simpson Thacher & Bartlett LLP",
+      "firm_category": "international",
+      "title": "Paralegal (Speculative)",
+      "location": "Hong Kong SAR",
+      "experience_text": "0–2 years / Junior 适配",
+      "practice_area": "综合公司 / 跨境法律业务",
+      "posted_date": "2026-12-06",
+      "posted_label": "2026-12-06",
+      "url": "https://hk.linkedin.com/jobs/view/paralegal-speculative-at-simpson-thacher-bartlett-llp-4464884736",
+      "source": "linkedin",
+      "source_label": "LinkedIn HK",
+      "is_live": true,
+      "description": "LinkedIn Hong Kong 实时抓取岗位：Simpson Thacher & Bartlett LLP — Paralegal (Speculative)（Hong Kong SAR）。点击原岗位直达查看完整职责与申请要求。",
+      "requirements_summary": "LinkedIn HK 实时抓取 · Hong Kong SAR",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "is_new": true,
+      "role_track": "Paralegal",
+      "match_score": 60,
+      "match_tier": "B",
+      "score_breakdown": {
+        "role_fit": 27,
+        "prc_fit": 6,
+        "acca_fit": 5,
+        "experience_fit": 13,
+        "firm_fit": 9
+      },
+      "match_reasons": [
+        "Paralegal/助理切入点，适合无所经验转轨",
+        "0–2年 / 法务转型友好窗口"
+      ],
+      "risk_flags": [],
+      "requires_pcll_or_hk_bar": false,
+      "pitch_tip": "外所投递务必提交精炼全英文 CV，突出中英双语文件校对准确率、企业法务商业视角与 ACCA 财务素养，主动表达长期深耕律所意愿。"
+    },
+    {
+      "id": "li-d51fe22990c2",
+      "firm_id": null,
+      "firm": "Simmons & Simmons",
+      "firm_category": "international",
+      "title": "IP Paralegal",
+      "location": "Hong Kong SAR",
+      "experience_text": "0–2 years / Junior 适配",
+      "practice_area": "综合公司 / 跨境法律业务",
+      "posted_date": "2026-12-01",
+      "posted_label": "2026-12-01",
+      "url": "https://hk.linkedin.com/jobs/view/ip-paralegal-at-simmons-simmons-4444378192",
+      "source": "linkedin",
+      "source_label": "LinkedIn HK",
+      "is_live": true,
+      "description": "LinkedIn Hong Kong 实时抓取岗位：Simmons & Simmons — IP Paralegal（Hong Kong SAR）。点击原岗位直达查看完整职责与申请要求。",
+      "requirements_summary": "LinkedIn HK 实时抓取 · Hong Kong SAR",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "is_new": true,
+      "role_track": "Paralegal",
+      "match_score": 60,
+      "match_tier": "B",
+      "score_breakdown": {
+        "role_fit": 27,
+        "prc_fit": 6,
+        "acca_fit": 5,
+        "experience_fit": 13,
+        "firm_fit": 9
+      },
+      "match_reasons": [
+        "Paralegal/助理切入点，适合无所经验转轨",
+        "0–2年 / 法务转型友好窗口"
+      ],
+      "risk_flags": [],
+      "requires_pcll_or_hk_bar": false,
+      "pitch_tip": "外所投递务必提交精炼全英文 CV，突出中英双语文件校对准确率、企业法务商业视角与 ACCA 财务素养，主动表达长期深耕律所意愿。"
+    },
     {
       "id": "channel-kwm-cm-paralegal",
       "firm_id": "kwm",
