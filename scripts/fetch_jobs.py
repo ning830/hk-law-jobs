@@ -623,7 +623,7 @@ def fetch_linkedin_jobs(firms: list[dict[str, Any]]) -> tuple[list[dict[str, Any
         params = urllib.parse.urlencode(
             {
                 "keywords": kw,
-                "location": "Hong Kong SAR",
+                "location": "Hong Kong",
                 "f_TPR": "r1209600",  # last 14 days
                 "start": "0",
             }
@@ -632,14 +632,14 @@ def fetch_linkedin_jobs(firms: list[dict[str, Any]]) -> tuple[list[dict[str, Any
         status, body = http_request(
             url,
             headers={
-                "Accept": "text/html,application/xhtml+xml",
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                 "Referer": "https://www.linkedin.com/jobs/search/",
             },
         )
         if status == 200 and body:
             ok_queries += 1
             all_jobs.extend(_parse_linkedin_cards(body, firms))
-        elif status == 429:
+        elif status in (429, 999):
             rate_limited = True
             break
         time.sleep(0.6)
