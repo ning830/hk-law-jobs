@@ -33,8 +33,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run unit tests (stdlib only)
-        run: python3 scripts/test_fetch_jobs.py
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests (Python & Web Crypto encryption)
+        run: |
+          python3 scripts/test_fetch_jobs.py
+          node scripts/test_encrypt_site.mjs
 
       - name: Fetch daily HK law firm jobs (Workday + LinkedIn HK + JobsDB HK)
         run: python3 scripts/fetch_jobs.py
@@ -51,13 +58,18 @@ jobs:
             echo "No changes to docs/data/jobs.json"
           fi
 
+      - name: Encrypt static site into dist/ (AES-256-GCM)
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: node scripts/encrypt_site.mjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload static site artifact (docs/)
+      - name: Upload encrypted site artifact (dist/)
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: dist
 
   deploy:
     name: Deploy to GitHub Pages

@@ -1406,6 +1406,31 @@
 
   async function init() {
     bindEvents();
+
+    // If unlocked from AES-256-GCM vault, add a quick Lock button in header
+    if (typeof window.__HK_LEGAL_RADAR_LOCK__ === "function") {
+      const actions = document.querySelector(".header-actions");
+      if (actions && !document.getElementById("lock-site-btn")) {
+        const lockBtn = document.createElement("button");
+        lockBtn.id = "lock-site-btn";
+        lockBtn.type = "button";
+        lockBtn.className = "btn btn-secondary btn-sm";
+        lockBtn.textContent = "锁定退出";
+        lockBtn.addEventListener("click", () => window.__HK_LEGAL_RADAR_LOCK__());
+        actions.appendChild(lockBtn);
+      }
+    }
+
+    if (window.__HK_LEGAL_RADAR_PRELOADED__) {
+      const pre = window.__HK_LEGAL_RADAR_PRELOADED__;
+      state.firms = Array.isArray(pre.firms) ? pre.firms : [];
+      state.meta = pre.jobsData?.meta || null;
+      state.remoteJobs = Array.isArray(pre.jobsData?.jobs) ? pre.jobsData.jobs : [];
+      populateCoreFirmsDatalist();
+      renderAll();
+      return;
+    }
+
     const cacheBust = `t=${Math.floor(Date.now() / 60000)}`;
 
     try {
@@ -1430,5 +1455,9 @@
     renderAll();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

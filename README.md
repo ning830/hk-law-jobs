@@ -37,13 +37,18 @@
    - **英美外所香港分所（8家）**：Clifford Chance、Linklaters、Freshfields、A&O Shearman、Latham & Watkins、Skadden、Kirkland & Ellis、Herbert Smith Freehills
    - 每家均附双证适配指数、法务转型切入策略、官网招聘页 + LinkedIn + JobsDB 直达入口。
 
+6. **端到端 AES-256-GCM 访问密码保护 + 防搜索收录**
+   - 部署时由 [`scripts/encrypt_site.mjs`](scripts/encrypt_site.mjs) 使用 GitHub Secret `SITE_PASSWORD` 将整站页面与数据加密为 `dist/vault.enc.json`（`PBKDF2-SHA256` 210,000 次迭代 + `AES-256-GCM`），同时输出 `robots.txt` 与 `noindex` 阻止搜索引擎收录。
+   - 若未设置 `SITE_PASSWORD`，工作流会自动拦截明文部署并仅展示提示页。
+
 ---
 
 ## 本地运行与测试
 
 ```bash
-# 1. 运行零依赖单元测试
+# 1. 运行零依赖单元测试（抓取 + Web Crypto 加密）
 python3 scripts/test_fetch_jobs.py
+node scripts/test_encrypt_site.mjs
 
 # 2. 执行抓取并更新 docs/data/jobs.json（可选 --offline 仅重算本地基线）
 python3 scripts/fetch_jobs.py
